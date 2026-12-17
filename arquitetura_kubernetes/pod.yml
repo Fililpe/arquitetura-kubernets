@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: k8s-recuperacao-pod
+  labels:
+    app: k8s-recuperacao        # rótulo usado pelo Service para encontrar o Pod
+spec:
+  containers:
+    - name: k8s-recuperacao
+      image: vjls21/k8s-recuperacao:1.0   # imagem própria no Docker Hub
+      ports:
+        - containerPort: 80
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "32Mi"
+        limits:
+          cpu: "200m"
+          memory: "64Mi"
